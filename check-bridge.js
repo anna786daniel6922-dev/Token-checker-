@@ -1,3 +1,4 @@
+// check-bridge.js
 const http = require('http');
 const mc = require('minecraft-protocol');
 
@@ -39,7 +40,7 @@ function parseReason(raw) {
   return textOf(raw).trim();
 }
 
-function joinServer(host, token, profile, ms = 15000) {
+function joinServer(host, token, profile, ms = 12000) {
   return new Promise((resolve) => {
     let done = false, client;
     const fin = (status, reason) => {
