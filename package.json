@@ -1,0 +1,8 @@
+{
+  "name": "xyz-check-bridge",
+  "version": "1.0.0",
+  "main": "check-bridge.js",
+  "scripts": { "start": "node check-bridge.js" },
+  "dependencies": { "minecraft-protocol": "^1.47.0" },
+  "engines": { "node": ">=18" }
+}
