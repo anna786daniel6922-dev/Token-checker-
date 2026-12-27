@@ -49,17 +49,26 @@ function joinServer(host, token, profile, ms = 12000) {
       try { client && client.end(); } catch {}
       resolve({ status, reason });
     };
+
     try {
+      // auth: 'microsoft' + session = uses supplied JWT directly, no OAuth refresh
       client = mc.createClient({
-        host, port: 25565, username: profile.name,
-        auth: 'mojang', version: '1.20.4', hideErrors: true,
+        host,
+        port: 25565,
+        username: profile.name,
+        auth: 'microsoft',
+        version: '1.20.4',
+        hideErrors: true,
         session: {
           accessToken: token,
           clientToken: '00000000-0000-0000-0000-000000000000',
           selectedProfile: { id: profile.id, name: profile.name },
         },
+        profilesFolder: '/tmp/.minecraft-profiles',
       });
-    } catch (e) { return resolve({ status: 'ERROR', reason: e.message }); }
+    } catch (e) {
+      return resolve({ status: 'ERROR', reason: e.message });
+    }
 
     client.on('login', () => fin('UNBANNED', 'joined'));
     client.on('kick_disconnect', (p) => fin('BANNED', parseReason(p.reason) || 'kicked'));
